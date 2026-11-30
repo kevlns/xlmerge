@@ -4,11 +4,13 @@ import {resolve,join,dirname} from 'node:path';
 const root=process.cwd();
 const read=p=>readFileSync(join(root,p),'utf8');
 const expected={
- 'README.md':['功能','环境要求','安装','快速开始','使用说明','开发与验证','文档','许可与版权'],
+ 'README.md':['简介','安装','基本用法','功能','参考','版权与许可'],
  'AGENTS.md':['定位','调用流程','调用规范','结果验证','参考资料','许可与版权'],
 };
 for(const [file,headings] of Object.entries(expected)){
- const text=read(file),actual=[...text.matchAll(/^## (.+)$/gm)].map(m=>m[1]);
+ const text=read(file);
+ if(file==='README.md'&&!/^# Vant · .+$/m.test(text))throw Error('README.md 缺少 Vant 产品标题');
+ const actual=[...text.matchAll(/^## (.+)$/gm)].map(m=>m[1]);
  if(JSON.stringify(actual)!==JSON.stringify(headings))throw Error(`${file} 文档结构不一致：${actual.join('、')}`);
  if(!text.includes('Copyright © 2026 Vant'))throw Error(`${file} 缺少统一版权`);
 }

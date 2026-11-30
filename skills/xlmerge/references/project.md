@@ -19,7 +19,7 @@
 
 工作表冲突使用 sheet，重命名用 rename，合并区域用 mergedCells，均按清单选 ours/theirs。rows 和 columns 中的 delete_modify 按 ID 选 keep/delete。宏冲突使用文件级 macro。遇到需要工作簿两侧都没有的新值，单独安排普通改表与验证。
 
-5. 用 `xlmerge --repo <repo> apply --manifest <manifest.json> --decisions <decisions.json> --no-commit` 写回并暂存。逐项核对 success、Git 未合并列表与暂存结果；按原授权继续合并或交 Reviewer。只在明确要求推送时推送。来源变动重新 prepare；写回结果未知时先检查实际工作簿与索引。
+5. 用 `xlmerge apply --manifest <manifest.json> --decisions <decisions.json> --no-commit` 写回并暂存。目标从 manifest 读取，执行前核对它属于会话绑定的仓库。逐项核对 success、Git 未合并列表与暂存结果；按原授权继续合并或交 Reviewer。只在明确要求推送时推送。来源变动重新 prepare；写回结果未知时先检查实际工作簿与索引。
 6. 用户想亲自审阅时可用 launch，status/cancel 使用同一会话的 manifest。launch 在所有文件都命中 autoTheirs 时会直接完成合并并提交。只有明确要求长期改变过滤策略才用 filter add。
 
 ## 调用规范
