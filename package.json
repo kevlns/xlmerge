@@ -12,7 +12,9 @@
     "v-cli.plugin.json",
     "AGENTS.md",
     "docs/",
-    "skills/"
+    "skills/",
+    "!**/__pycache__/**",
+    "!**/*.pyc"
   ],
   "vCli": {
     "manifest": "v-cli.plugin.json"
