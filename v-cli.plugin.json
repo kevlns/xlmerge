@@ -29,6 +29,10 @@
     {
       "name": "XLMERGE_EXCEL_TIMEOUT_SECONDS",
       "description": "Excel 隔离重算单个工作簿的硬超时，默认 120 秒。"
+    },
+    {
+      "name": "XLMERGE_EXCEL_APP",
+      "description": "macOS 的 Microsoft Excel.app 安装路径，默认 /Applications/Microsoft Excel.app。"
     }
   ],
   "agent": {

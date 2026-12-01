@@ -10,7 +10,9 @@
 
 ## 安装
 
-Node.js 16 及以上、Python 3.9 及以上；包含公式的工作簿需要 Microsoft Excel 桌面版 生成可靠的计算快照。
+需要 Node.js 16 及以上和 Python 3.9 及以上。包含公式的工作簿需要 Windows 或 macOS 上的 Microsoft Excel 桌面版生成计算快照。macOS 首次运行时按系统提示允许自动化 Excel。自定义 Excel 安装路径可用 `XLMERGE_EXCEL_APP` 指定。
+
+macOS 的自动化依赖 `appscript==1.5.0`。选择有预编译包的 CPython 版本可直接安装，例如 Python 3.12 的 Apple Silicon 或 Intel 版。 [appscript 发行文件](https://pypi.org/project/appscript/1.5.0/#files)
 
 ```sh
 npm install -g @kevlns/xlmerge

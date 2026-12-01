@@ -122,6 +122,8 @@ class VCliPluginManifestTests(unittest.TestCase):
             self.assertIn(var, shim)
         formula_values = (PACKAGE_ROOT / "python" / "xlsx_resolver" / "formula_values.py").read_text(encoding="utf-8")
         self.assertIn("XLMERGE_EXCEL_TIMEOUT_SECONDS", formula_values)
+        mac_excel = (PACKAGE_ROOT / "python" / "xlsx_resolver" / "mac_excel.py").read_text(encoding="utf-8")
+        self.assertIn("XLMERGE_EXCEL_APP", mac_excel)
         # version is a publishable prerelease semver (exact bump is a release step)
         self.assertRegex(package["version"], r"^\d+\.\d+\.\d+(-[0-9A-Za-z.-]+)?$")
 
@@ -139,7 +141,7 @@ class VCliPluginManifestTests(unittest.TestCase):
         self.assertEqual([sorted(entry.keys()) for entry in env_entries], [["description", "name"]] * len(env_entries))
         self.assertEqual(
             {entry["name"] for entry in env_entries},
-            {"XLMERGE_PYTHON", "XLMERGE_VENV", "XLMERGE_EXCEL_TIMEOUT_SECONDS"},
+            {"XLMERGE_PYTHON", "XLMERGE_VENV", "XLMERGE_EXCEL_TIMEOUT_SECONDS", "XLMERGE_EXCEL_APP"},
         )
         self.assertTrue(all(entry["description"] for entry in env_entries))
 
