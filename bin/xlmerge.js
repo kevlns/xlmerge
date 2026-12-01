@@ -21,6 +21,8 @@ const PY_ROOT = path.join(PKG_ROOT, "python");
 const VENV_DIR = process.env.XLMERGE_VENV || path.join(os.homedir(), ".xlmerge", "venv");
 const DEPS = ["openpyxl==3.1.5", "bottle==0.13.4"];
 
+if (process.platform === "darwin") DEPS.push("appscript==1.5.0");
+
 function log(msg) {
   process.stderr.write(`[xlmerge] ${msg}\n`);
 }
@@ -29,6 +31,7 @@ function log(msg) {
 function candidates() {
   const list = [];
   if (process.env.XLMERGE_PYTHON) list.push([process.env.XLMERGE_PYTHON]);
+  if (process.platform === "darwin") list.push(["/opt/homebrew/bin/python3"], ["/usr/local/bin/python3"]);
   if (process.platform !== "win32") list.push(["python3"]);
   list.push(["python"]);
   if (process.platform === "win32") list.push(["py", "-3"]);
@@ -72,7 +75,7 @@ function venvPython(venvDir) {
 }
 
 function hasDeps(cmd) {
-  const result = spawnSync(cmd[0], [...cmd.slice(1), "-c", "import openpyxl, bottle"], {
+  const result = spawnSync(cmd[0], [...cmd.slice(1), "-c", process.platform === "darwin" ? "import openpyxl, bottle, appscript" : "import openpyxl, bottle"], {
     encoding: "utf-8",
     timeout: 20000,
   });

@@ -16,6 +16,7 @@ import os
 import re
 import shutil
 import subprocess
+import sys
 import tempfile
 import time
 import zipfile
@@ -419,6 +420,15 @@ def _cleanup_excel_process(state_path: Path) -> None:
 
 def _run_excel_recalculate(source: Path, result: Path, timeout_seconds: int) -> None:
     from prepare_progress import checkpoint, cancellable, PreparationCancelled
+    if sys.platform == "darwin":
+        from mac_excel import recalculate
+        try:
+            recalculate(source, result, timeout_seconds, checkpoint)
+        except (OSError, RuntimeError, subprocess.TimeoutExpired) as exc:
+            if isinstance(exc, PreparationCancelled):
+                raise
+            raise FormulaValueError(f"Excel for Mac could not calculate the workbook: {exc}") from exc
+        return
     script = Path(__file__).with_name("recalculate_workbook.ps1")
     if not script.is_file():
         raise FormulaValueError(f"Excel recalculation helper is missing: {script}")

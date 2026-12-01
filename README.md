@@ -10,7 +10,7 @@
 
 ## 安装
 
-Node.js 16 及以上、Python 3.9 及以上；包含公式的工作簿需要 Windows 桌面版 Excel 生成可靠的计算快照。
+Node.js 16 及以上、Python 3.9 及以上；包含公式的工作簿需要 Microsoft Excel 桌面版 生成可靠的计算快照。
 
 ```sh
 npm install -g @kevlns/xlmerge

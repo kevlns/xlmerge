@@ -37,7 +37,7 @@
 
 ### 环境
 
-npm 包通过 `bin/xlmerge.js` 启动：自动检测系统 Python（≥3.9，`XLMERGE_PYTHON` 可直接指定；否则按平台探测 `python3` / `python`，Windows 追加 `py -3`）；若缺 `openpyxl` / `bottle` 依赖，则在 `~/.xlmerge/venv` 创建用户级 venv 并安装 `openpyxl==3.1.5`、`bottle==0.13.4`。不含公式的工作簿保持跨平台；含公式时必须在 Windows 上安装桌面版 Excel，解析器只让 Excel 打开隔离的临时副本，并拒绝外链、UDF/VBA、volatile、循环引用、动态数组等不可安全复现的公式语义。`XLMERGE_EXCEL_TIMEOUT_SECONDS` 可覆盖每个工作簿默认 120 秒的重算硬超时。正常流程不检查环境；仅入口明确报环境错误时诊断。
+npm 包通过 `bin/xlmerge.js` 启动：自动检测系统 Python（≥3.9，`XLMERGE_PYTHON` 可直接指定；否则按平台探测 `python3` / `python`，Windows 追加 `py -3`）；若缺 `openpyxl` / `bottle` 依赖，则在 `~/.xlmerge/venv` 创建用户级 venv 并安装 `openpyxl==3.1.5`、`bottle==0.13.4`。不含公式的工作簿保持跨平台；含公式时需要 Windows 或 macOS 桌面版 Excel，解析器只让 Excel 打开隔离的临时副本，并拒绝外链、UDF/VBA、volatile、循环引用、动态数组等不可安全复现的公式语义。`XLMERGE_EXCEL_TIMEOUT_SECONDS` 可覆盖每个工作簿默认 120 秒的重算硬超时。正常流程不检查环境；仅入口明确报环境错误时诊断。
 
 ### 验证
 
